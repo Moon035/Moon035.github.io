@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f8f7f3">
+  <meta name="description" content="I updated ECG and PPG firmware, tested the timing of four boards with a common signal and reworked the optical sensor circuit to investigate a weak pulse trace.">
+  <title>Wearable Health Monitoring System | Sejun Moon</title>
+  <link rel="icon" href="data:,">
+  <script src="../../assets/theme.js"></script>
+  <link rel="stylesheet" href="../../assets/site.css?v=d3e3097f7f5a">
+  <script defer src="../../assets/site.js?v=270be02444d7"></script>
+</head>
+<body id="top">
+  <a class="skip-link" href="#main">Skip to content</a>
+    <header class="masthead"><div class="wrap masthead-inner">
+      <a class="wordmark" href="../../index.html">Sejun Moon</a>
+      <nav aria-label="Main navigation">
+        <a href="../../index.html#projects" data-index-link>Projects</a>
+        <a href="../../index.html#about">About</a>
+        <a href="../../index.html#contact">Contact</a>
+        <a href="../../assets/Sejun-Moon-Resume.pdf">Resume</a>
+        <button type="button" class="theme-toggle" aria-label="Dark mode" aria-pressed="false" hidden>
+          <svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14a8.5 8.5 0 0 1-10-10 8.5 8.5 0 1 0 10 10Z"/></svg>
+          <svg class="sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></svg>
+        </button>
+      </nav>
+    </div></header>
+    <main id="main" tabindex="-1">
+<article class="wrap wheel-study phy-study bio-study">
+  <a class="text-link" href="../../index.html#projects" data-index-link>Back to projects</a>
+
+  <header class="phy-hero">
+    <div>
+      <p class="wheel-label">Wichita State University · Bio-Integrated Electronics &amp; Systems Lab</p>
+      <h1>Wearable Health Monitoring System</h1>
+      <p>Our lab is developing a wearable monitor to support early detection of heart conditions, including arrhythmias. The goal is to make it easy for people to record their heart rhythm and pulse at home, even when symptoms come and go.</p>
+      <p>For each heartbeat, we compare the heart’s electrical activity (ECG) with the pulse detected by three optical sensors (PPG) at different points on the body. If the boards are out of sync, a timing error can look like a delay in pulse arrival.</p>
+      <p>To align the recordings, I updated the nRF52 firmware on all four boards. When all four boards received the same test signal, the ECG and PPG recordings were about 3 ms apart on average. I’m now modifying the PPG circuit to make each pulse clearer in the Android app.</p>
+      <nav class="hero-links bio-source-links" aria-label="GitHub repositories">
+        <a class="text-link repository-link" href="https://github.com/Moon035/bioies_lab/tree/main/wearable-sync">
+          <svg viewBox="0 0 16 16" width="20" height="20" aria-hidden="true"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg>
+          <span>View firmware on GitHub</span>
+        </a>
+        <a class="text-link repository-link" href="https://github.com/Moon035/ecg-ppg-monitor-android">
+          <svg viewBox="0 0 16 16" width="20" height="20" aria-hidden="true"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg>
+          <span>View Android code on GitHub</span>
+        </a>
+      </nav>
+    </div>
+    <div>
+      <figure>
+        <video autoplay muted loop playsinline preload="metadata" poster="../../media/ecg-ppg-synchronization/ppg-sync-loop.jpg" src="../../media/ecg-ppg-synchronization/ppg-sync-loop.mp4" aria-label="The wearable PPG sensor and the Android app displaying four test signals."></video>
+      </figure>
+      <aside class="bio-method" aria-labelledby="bio-funding">
+        <p class="wheel-label" id="bio-funding">NASA-funded research in our lab</p>
+        <p>In 2023, Dr. Yongkuk Lee received a <a href="https://www.wichita.edu/research/ResearchNewsletter/2023-06-Newsletter.php#:~:text=CARDIOVASCULAR%20HEALTH%20MONITORING%20USING%20MULTIPLE%20CONFORMAL%20PHOTOPLETHYSMOGRAPHY%20DEVICES%20(FEDERAL)">$125,000 NASA grant</a> to study how wireless PPG sensors worn on different parts of the body can track changes in circulation.</p>
+        <details>
+          <summary>Why study circulation in space?</summary>
+          <p>In microgravity, blood and other fluids shift toward the head. <a href="https://www.nasa.gov/general/station-science-101-cardiovascular-research-on-station/">NASA researchers</a> track how the heart and blood vessels adapt during long stays in space.</p>
+        </details>
+      </aside>
+    </div>
+  </header>
+
+  <section class="wheel-section phy-pair bio-sync" aria-labelledby="sync-heading">
+    <div>
+      <p class="wheel-label">Firmware &amp; synchronization</p>
+      <h2 id="sync-heading">Synchronizing four sensor boards</h2>
+      <p>The original app calculated sample times from fixed sampling rates. Small differences in the boards’ actual rates caused the ECG and PPG recordings to drift apart over time.</p>
+      <p>In the nRF52 firmware, I used hardware timers to capture when each ECG sample was ready and when each PPG measurement began. The Android app uses these timestamps and periodic Bluetooth timing exchanges to align all four recordings.</p>
+      <p>For a five-minute bench test, I sent the same 1 Hz sine wave from a function generator to all four boards. With the PPG op-amps bypassed, the ECG and PPG signals averaged about 3 ms apart.</p>
+      <p>After reworking the PPG circuit, I repeated the test with the op-amp in the signal path. The timing difference stayed within a few milliseconds on average.</p>
+      <dl class="bio-offsets" aria-label="Approximate timing difference between recordings">
+        <div><dt>Initial timing gap</dt><dd>≈200 ms</dd></div>
+        <div><dt>Average ECG–PPG timing gap</dt><dd>≈3 ms</dd></div>
+      </dl>
+      <details class="bio-method">
+        <summary>How I measured the four-board timing gap</summary>
+        <p>I excluded the first 10 seconds of a five-minute recording and split the rest into 29 intervals of 10 seconds each. For each interval, I fitted a sine wave to each recording and converted the phase difference from the ECG reference into milliseconds.</p>
+        <p>The average gaps were 2.86 ms for PPG 1, 3.33 ms for PPG 2 and 2.87 ms for PPG 3.</p>
+      </details>
+    </div>
+    <figure>
+      <a href="../../media/ecg-ppg-synchronization/timing-test.webp"><img src="../../media/ecg-ppg-synchronization/timing-test.webp" width="822" height="812" alt="Five minutes of ECG and PPG test signals with the PPG op-amps bypassed, with enlarged views at 10–12, 149–151 and 288–290 seconds and timing differences below."></a>
+    </figure>
+  </section>
+
+  <section class="wheel-section phy-pair bio-signal" aria-labelledby="pulse-heading">
+    <div>
+      <p class="wheel-label">Signal quality · In progress</p>
+      <h2 id="pulse-heading">Improving the PPG signal</h2>
+      <p>At first, noise masked the small voltage changes from each heartbeat. To isolate the cause, I checked the op-amp gain and tested the circuit one stage at a time. The signal-to-noise ratio improved after I removed the low-pass filter and simplified the amplifier input circuit.</p>
+      <p>Clipping is still a problem. We suspect the amplifier is saturating, which would explain why individual beats are hard to see in the Android app. I’m adjusting the voltage divider and op-amp gain, checking the output with a multimeter after each change.</p>
+    </div>
+    <figure>
+      <a href="../../media/ecg-ppg-synchronization/android-ppg.webp"><img src="../../media/ecg-ppg-synchronization/android-ppg.webp" width="1720" height="769" loading="lazy" alt="The Android app shows a noisy PPG 1 voltage trace over five seconds with no clear repeating pulse."></a>
+    </figure>
+  </section>
+
+  <section class="wheel-section" aria-labelledby="circuit-heading">
+    <div class="phy-pair">
+      <div>
+        <p class="wheel-label">Hardware</p>
+        <h2 id="circuit-heading">Modifying the PPG circuit</h2>
+        <p>Using the schematic and PCB layout, I traced the signal path from the SFH 7070 optical sensor to the MCP6001 amplifier and identified the components responsible for filtering, biasing, and gain.</p>
+        <p>Each modification involved manually removing or replacing surface-mounted components, rerouting connections, and soldering test leads to the board. A breadboard allowed me to experiment with different resistor values before making further changes to the PCB.</p>
+      </div>
+      <figure>
+        <a href="../../media/ecg-ppg-synchronization/ppg-schematic.webp"><img src="../../media/ecg-ppg-synchronization/ppg-schematic.webp" width="2048" height="754" loading="lazy" alt="PPG schematic showing the SFH 7070, filter components, voltage divider and MCP6001 amplifier."></a>
+      </figure>
+    </div>
+    <div class="phy-sensors bio-hardware">
+      <figure>
+        <a href="../../media/ecg-ppg-synchronization/component-map.webp"><img src="../../media/ecg-ppg-synchronization/component-map.webp" width="1440" height="1080" loading="lazy" alt="Annotated component positions around the nRF52 and the optical sensor."></a>
+      </figure>
+      <figure>
+        <a href="../../media/ecg-ppg-synchronization/board-traces.webp"><img src="../../media/ecg-ppg-synchronization/board-traces.webp" width="1080" height="1440" loading="lazy" alt="Printed circuit board traces connecting the amplifier pads to resistors and capacitors."></a>
+      </figure>
+      <figure>
+        <a href="../../media/ecg-ppg-synchronization/sensor-board.webp"><img src="../../media/ecg-ppg-synchronization/sensor-board.webp" width="1200" height="1600" loading="lazy" alt="Soldered leads on the flexible PPG board, with test clips and a breadboard."></a>
+      </figure>
+    </div>
+  </section>
+
+  <section class="wheel-section phy-pair bio-bench" aria-labelledby="voltage-heading">
+    <div>
+      <p class="wheel-label">Bench measurements</p>
+      <h2 id="voltage-heading">Checking the output voltage</h2>
+      <p>To see whether a lower input voltage would reduce clipping, I built a voltage divider on a breadboard. I wired three 1 kΩ resistors in series to target one-third of the input voltage.</p>
+      <p>A digital multimeter measures the divider’s output voltage. As I adjust the op-amp gain, I use KI-TOOL on my laptop to plot the readings over time and check whether individual pulse peaks are visible without clipping.</p>
+    </div>
+    <figure>
+      <a href="../../media/ecg-ppg-synchronization/voltage-bench.webp"><img src="../../media/ecg-ppg-synchronization/voltage-bench.webp" width="1390" height="1024" loading="lazy" alt="Digital multimeter, breadboard, powered PPG board and optical sensor held at a fingertip."></a>
+    </figure>
+    <div class="bio-notes">
+      <a href="../../media/ecg-ppg-synchronization/divider-sketch.webp"><img src="../../media/ecg-ppg-synchronization/divider-sketch.webp" width="900" height="888" loading="lazy" alt="Hand-drawn resistor network with a proposed one-third voltage ratio."></a>
+      <a href="../../media/ecg-ppg-synchronization/breadboard.webp"><img src="../../media/ecg-ppg-synchronization/breadboard.webp" width="950" height="1267" loading="lazy" alt="Three resistors and jumper leads on the test breadboard."></a>
+      <a href="../../media/ecg-ppg-synchronization/meter-trace.webp"><img src="../../media/ecg-ppg-synchronization/meter-trace.webp" width="724" height="464" loading="lazy" alt="Voltage readings plotted by the multimeter software."></a>
+    </div>
+  </section>
+
+  <a class="text-link" href="../../index.html#projects" data-index-link>Back to projects</a>
+  <dialog class="phy-zoom" aria-label="Enlarged lab image">
+    <form method="dialog"><button aria-label="Close enlarged image" autofocus>Close <span aria-hidden="true">×</span></button></form>
+    <div class="phy-full"><img alt=""></div>
+  </dialog>
+</article>
+
+    </main>
+    <footer class="footer"><small>© 2026 Sejun Moon</small></footer>
+</body>
+</html>
