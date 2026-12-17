@@ -1,0 +1,197 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f8f7f3">
+  <meta name="description" content="A powered wheelchair prototype completed 29 of 30 indoor navigation trials using ROS 2, Nav2 and wheel speed control calibrated in MATLAB.">
+  <title>Autonomous Wheelchair | Sejun Moon</title>
+  <link rel="icon" href="data:,">
+  <script src="../../assets/theme.js"></script>
+  <link rel="stylesheet" href="../../assets/site.css?v=d3e3097f7f5a">
+  <script defer src="../../assets/site.js?v=270be02444d7"></script>
+</head>
+<body id="top">
+  <a class="skip-link" href="#main">Skip to content</a>
+    <header class="masthead"><div class="wrap masthead-inner">
+      <a class="wordmark" href="../../index.html">Sejun Moon</a>
+      <nav aria-label="Main navigation">
+        <a href="../../index.html#projects" data-index-link>Projects</a>
+        <a href="../../index.html#about">About</a>
+        <a href="../../index.html#contact">Contact</a>
+        <a href="../../assets/Sejun-Moon-Resume.pdf">Resume</a>
+        <button type="button" class="theme-toggle" aria-label="Dark mode" aria-pressed="false" hidden>
+          <svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14a8.5 8.5 0 0 1-10-10 8.5 8.5 0 1 0 10 10Z"/></svg>
+          <svg class="sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></svg>
+        </button>
+      </nav>
+    </div></header>
+    <main id="main" tabindex="-1">
+<article class="wheel-study phy-study wrap">
+  <a class="text-link" href="../../index.html#projects" data-index-link>Back to projects</a>
+
+  <header class="phy-hero">
+    <div>
+      <p class="wheel-label">Wichita State University · Senior Design</p>
+      <h1>Autonomous Wheelchair</h1>
+      <p>Our team partnered with the Cerebral Palsy Research Foundation (CPRF) to help wheelchair users travel more independently both indoors and outdoors. Autonomous navigation was limited to indoor spaces, where the prototype could steer around obstacles and reach a selected destination without continuous joystick input.</p>
+      <p>In ROS 2, I combined wheel encoder and inertial sensor data to track the chair’s motion and integrated LiDAR to detect obstacles. Modeling each wheel’s response to voltage changes in MATLAB helped me tune the speed controller.</p>
+      <div class="hero-links"><a class="text-link repository-link" href="https://github.com/WSU-SD-2025/self_driving_wheelchair_seniordesign2">
+        <svg viewBox="0 0 16 16" width="20" height="20" aria-hidden="true"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg>
+        <span>View code on GitHub</span>
+      </a></div>
+    </div>
+    <figure>
+      <video autoplay muted loop playsinline preload="metadata" src="../../media/autonomous-wheelchair/navigation.mp4?v=1080-sdr" poster="../../media/autonomous-wheelchair/navigation.jpg?v=1080-sdr" aria-label="The unoccupied wheelchair base navigates around a box during an autonomous hallway trial."></video>
+      <figcaption class="phy-result"><strong>29 of 30</strong> <span>successful indoor navigation trials</span></figcaption>
+    </figure>
+  </header>
+
+  <nav class="phy-nav" aria-label="Wheelchair project sections">
+    <a href="#drive">Challenges</a>
+    <a href="#modeling">System identification</a>
+    <a href="#navigation">Sensor fusion &amp; navigation</a>
+    <a href="#team">Team &amp; awards</a>
+  </nav>
+
+  <section class="wheel-section" id="drive">
+    <div class="phy-pair">
+      <div>
+        <p class="wheel-label">Drive hardware</p>
+        <h2>Challenges</h2>
+        <h3>Keeping wheel speed consistent</h3>
+        <p>The same voltage command produced different wheel speeds across repeated trials, making it difficult to maintain the speed requested by Nav2.</p>
+        <p>Using system identification in MATLAB, I modeled how each wheel responded to voltage changes. A lookup table provided the initial voltage for each target speed, while a PID controller used encoder feedback to correct speed variations.</p>
+        <p>With these adjustments, the wheelchair maintained a steadier speed over distances of approximately 6–8 meters on smooth indoor floors.</p>
+        <h3>Why the speed readings were off</h3>
+        <p>The first speed estimates didn’t match the chair’s movement. The encoders tracked wheel rotation, but I hadn’t measured the wheel circumference to determine the distance traveled per revolution.</p>
+        <p>To calculate speed in meters per second, I divided each wheel’s RPM by 60 and multiplied by its circumference in meters.</p>
+      </div>
+      <figure>
+        <a class="phy-platform" href="../../media/autonomous-wheelchair/platform.jpg"><img src="../../media/autonomous-wheelchair/platform.jpg" width="1440" height="1080" loading="lazy" alt="The powered wheelchair base with the seat removed, exposing the drive electronics and front laser scanner"></a>
+      </figure>
+    </div>
+    <div class="phy-trials">
+      <figure>
+        <video autoplay muted loop playsinline preload="none" src="../../media/autonomous-wheelchair/bench.mp4?v=1080-sdr" poster="../../media/autonomous-wheelchair/bench.jpg?v=1080-sdr" aria-label="The wheelchair base sits on blocks with the drive wheels clear of the workbench."></video>
+        <figcaption><strong>Bench test</strong> Raising the drive wheels let us check their response to voltage changes with the base stationary.</figcaption>
+      </figure>
+      <figure>
+        <video autoplay muted loop playsinline preload="none" src="../../media/autonomous-wheelchair/manual-drive.mp4?v=1080-sdr" poster="../../media/autonomous-wheelchair/manual-drive.jpg?v=1080-sdr" aria-label="An operator steers the wheelchair base around the lab using an Xbox controller connected to a laptop."></video>
+        <figcaption><strong>Remote driving</strong> Using an Xbox controller connected to a laptop, we steered the wheelchair around the lab.</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section class="wheel-section" id="modeling">
+    <p class="wheel-label">MATLAB · System identification</p>
+    <h2>Predicting how each wheel would respond</h2>
+    <p class="phy-intro">With the speed conversion corrected, I paired the steering voltage commands with the encoder readings from each wheel. Fitting a separate model for each wheel let me compare their responses to the same steering input.</p>
+
+    <fieldset class="phy-models">
+      <legend class="sr-only">Select a MATLAB analysis</legend>
+      <input type="radio" class="sr-only" name="analysis" id="wheel-models" checked><label for="wheel-models">Wheel models</label>
+      <input type="radio" class="sr-only" name="analysis" id="speed-test"><label for="speed-test">Speed simulation</label>
+      <div class="phy-pair phy-fits">
+        <div>
+          <h3>Measured and predicted wheel speeds</h3>
+          <p>The two wheels turned in opposite directions during the steering test. On each graph, the black trace shows the measured speed and the blue trace shows the model’s prediction.</p>
+          <p>The curves follow most of the same steps. One difference stands out on the right wheel, where the model predicts motion while the measured speed stays near zero.</p>
+        </div>
+        <div class="phy-graphs">
+          <figure>
+            <a href="../../media/autonomous-wheelchair/left-wheel.png"><img width="399" height="393" src="../../media/autonomous-wheelchair/left-wheel.png" loading="lazy" alt="Left wheel model and measured response to the steering input, with a model fit of 88.63 percent"></a>
+            <figcaption>Left wheel <strong>88.63% fit</strong></figcaption>
+          </figure>
+          <figure>
+            <a href="../../media/autonomous-wheelchair/right-wheel.png"><img width="399" height="393" src="../../media/autonomous-wheelchair/right-wheel.png" loading="lazy" alt="Right wheel model and measured response to the steering input, with a model fit of 87.75 percent"></a>
+            <figcaption>Right wheel <strong>87.75% fit</strong></figcaption>
+          </figure>
+        </div>
+      </div>
+      <div class="phy-pair phy-response">
+        <div>
+          <h3>What happens after a stop command?</h3>
+          <p>A separate MATLAB simulation paired a PID controller with nonlinear wheel models. The dashed red line shows the requested speed, and the blue line shows the simulated response.</p>
+          <p>At about 90 seconds, the command drops from 1&nbsp;m/s to zero. The model takes several seconds to settle, revealing a delay that the steady-speed calibration could not show.</p>
+        </div>
+        <figure>
+          <a href="../../media/autonomous-wheelchair/speed-response.png"><img width="1268" height="807" loading="lazy" src="../../media/autonomous-wheelchair/speed-response.png" alt="Simulated speed follows a series of positive and negative steps, with a lag after the requested speed returns to zero."></a>
+          <figcaption>MATLAB simulation using nonlinear autoregressive (NLARX) models.</figcaption>
+        </figure>
+      </div>
+    </fieldset>
+
+    <div class="phy-pair phy-calibration">
+      <div>
+        <h3>Choosing a voltage for each speed</h3>
+        <p>Several low-speed commands produced almost no motion. This flat region in the lower plot marks the drive system’s dead zone. Beyond it, speed increased more sharply in forward motion than in reverse.</p>
+        <p>To account for that difference, I built the lookup table from forward and reverse test data. The upper plot shows the resulting voltage settings, including the sharp change near zero.</p>
+      </div>
+      <figure>
+        <a href="../../media/autonomous-wheelchair/speed-calibration.png"><img width="1388" height="1023" loading="lazy" src="../../media/autonomous-wheelchair/speed-calibration.png" alt="The upper MATLAB plot maps requested speed to voltage. Measured speed stays near zero across several requests in the lower plot."></a>
+      </figure>
+    </div>
+  </section>
+
+  <section class="wheel-section" id="navigation">
+    <p class="wheel-label">ROS 2 · Nav2</p>
+    <h2>Finding a path through the hallway</h2>
+    <p class="phy-intro">To follow a route, the chair needs to know how far it has moved, which way it faces and what lies ahead. In ROS 2, I combined wheel and inertial measurements with an extended Kalman filter. A separate laser scan located obstacles along the route.</p>
+    <div class="phy-sensors">
+      <figure>
+        <a href="../../media/autonomous-wheelchair/odometry.png"><img loading="lazy" width="1328" height="1022" src="../../media/autonomous-wheelchair/odometry.png" alt="Red arrows in RViz trace the position and direction estimated from the turning wheels"></a>
+        <figcaption><strong>Wheel encoders</strong>Each arrow marks the chair’s estimated position and heading as the wheels turn.</figcaption>
+      </figure>
+      <figure>
+        <video autoplay muted loop playsinline preload="none" src="../../media/autonomous-wheelchair/orientation.mp4" poster="../../media/autonomous-wheelchair/orientation.jpg" aria-label="Three colored axes rotate in RViz as the inertial measurement unit changes orientation."></video>
+        <figcaption><strong>Inertial measurement unit (IMU)</strong>Rotating the sensor moves the colored axes, making it easy to check the direction of a turn.</figcaption>
+      </figure>
+      <figure>
+        <a class="phy-scan" href="../../media/autonomous-wheelchair/lidar-scan.png"><img loading="lazy" src="../../media/autonomous-wheelchair/lidar-scan.png" alt="A LiDAR scan in RViz outlines nearby surfaces as rows of colored points"></a>
+        <figcaption><strong>LiDAR</strong>Each point marks a surface detected by the laser scanner. Together, the points outline nearby obstacles.</figcaption>
+      </figure>
+    </div>
+    <div class="phy-pair phy-filter">
+      <div>
+        <h3>Comparing position estimates</h3>
+        <p>PlotJuggler shows two estimates of the chair’s position over time. For both the X and Y coordinates, the wheel odometry and filtered estimates follow nearly identical curves.</p>
+        <p>The pink line shows the turn rate measured by the IMU. Around the 46-second mark on the graph, the turn rate drops to zero and the position estimates level off.</p>
+      </div>
+      <figure>
+        <video autoplay muted loop playsinline preload="none" src="../../media/autonomous-wheelchair/sensor-fusion.mp4" poster="../../media/autonomous-wheelchair/sensor-fusion.jpg" aria-label="The X and Y position estimates level off as the IMU’s Z-axis angular velocity returns to zero."></video>
+        <figcaption>Wheel odometry (blue and red), filtered position (green and orange) and IMU turn rate (pink).</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section class="wheel-section phy-pair phy-team" id="team">
+    <div>
+      <p class="wheel-label">Wichita State University · 2026</p>
+      <h2>Team &amp; recognition</h2>
+      <div class="phy-awards">
+        <a href="../../media/autonomous-wheelchair/award.jpg"><img loading="lazy" src="../../media/autonomous-wheelchair/award.jpg" alt="Engineering Open House certificate for the Autonomous Safety Wheelchair"><span>Most Life-Changing Award<small>Engineering Open House</small></span></a>
+        <a href="../../media/autonomous-wheelchair/finals.jpg"><img loading="lazy" src="../../media/autonomous-wheelchair/finals.jpg" alt="Shocker New Venture Competition finals at Wichita State"><span>Top 6 of 56 teams<small>Shocker New Venture Competition</small></span></a>
+      </div>
+    </div>
+    <div class="phy-photos">
+      <a href="../../media/autonomous-wheelchair/open-house.jpg"><img loading="lazy" width="1280" height="960" src="../../media/autonomous-wheelchair/open-house.jpg" alt="The senior design team presenting the base, navigation map and project poster at the Engineering Open House"></a>
+      <a href="../../media/autonomous-wheelchair/team.jpg"><img loading="lazy" src="../../media/autonomous-wheelchair/team.jpg" alt="Project team and collaborators with the autonomous wheelchair base"></a>
+    </div>
+  </section>
+
+  <nav class="phy-footer" aria-label="Other projects">
+    <a class="text-link" href="../../index.html#projects" data-index-link>Back to projects</a>
+    <a class="text-link" href="../autonomous-wheelchair-simulation/index.html">Autonomous Wheelchair Simulation <span aria-hidden="true">→</span></a>
+  </nav>
+
+  <dialog class="phy-zoom" aria-label="Enlarged project image">
+    <form method="dialog"><button aria-label="Close enlarged image" autofocus>Close <span aria-hidden="true">×</span></button></form>
+    <div class="phy-full"><img alt=""></div>
+  </dialog>
+</article>
+
+    </main>
+    <footer class="footer"><small>© 2026 Sejun Moon</small></footer>
+</body>
+</html>

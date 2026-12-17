@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f8f7f3">
+  <meta name="description" content="Our machine learning team trained a classifier to flag defective castings. It detected 109 of 117 defects in the held-out test set.">
+  <title>Metal Casting Defect Detection | Sejun Moon</title>
+  <link rel="icon" href="data:,">
+  <script src="../../assets/theme.js"></script>
+  <link rel="stylesheet" href="../../assets/site.css?v=d3e3097f7f5a">
+  <script defer src="../../assets/site.js?v=270be02444d7"></script>
+</head>
+<body id="top">
+  <a class="skip-link" href="#main">Skip to content</a>
+    <header class="masthead"><div class="wrap masthead-inner">
+      <a class="wordmark" href="../../index.html">Sejun Moon</a>
+      <nav aria-label="Main navigation">
+        <a href="../../index.html#projects" data-index-link>Projects</a>
+        <a href="../../index.html#about">About</a>
+        <a href="../../index.html#contact">Contact</a>
+        <a href="../../assets/Sejun-Moon-Resume.pdf">Resume</a>
+        <button type="button" class="theme-toggle" aria-label="Dark mode" aria-pressed="false" hidden>
+          <svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14a8.5 8.5 0 0 1-10-10 8.5 8.5 0 1 0 10 10Z"/></svg>
+          <svg class="sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></svg>
+        </button>
+      </nav>
+    </div></header>
+    <main id="main" tabindex="-1">
+<article class="wheel-study wrap">
+  <a class="text-link" href="../../index.html#projects" data-index-link>Back to projects</a>
+  <header class="wheel-hero">
+    <div>
+      <p class="wheel-label">Wichita State · CS 770 team project</p>
+      <h1>Metal Casting Defect Detection</h1>
+      <p>We trained a convolutional neural network (CNN) to flag surface defects from a single grayscale photo.</p>
+      <p class="casting-result"><strong>109 of 117 defects detected</strong><br>Held-out test set · 195 images</p>
+    </div>
+    <div class="casting-pair">
+      <figure><a href="../../media/casting-defect-inspection/correct-predictions.png"><img src="../../media/casting-defect-inspection/example-accepted.webp" alt="Acceptable casting with a smooth outer rim"></a><figcaption>Acceptable · correctly passed</figcaption></figure>
+      <figure><a href="../../media/casting-defect-inspection/correct-predictions.png"><img src="../../media/casting-defect-inspection/example-rejected.webp" alt="Defective casting with visible flaws along the rim"></a><figcaption>Defective · correctly flagged</figcaption></figure>
+    </div>
+  </header>
+  <section class="wheel-section wheel-challenge">
+    <div><h2>The casting dataset</h2>
+      <p>We split 1,300 photos into 910 training, 195 validation and 195 test images. Each split kept about 60% defective parts. The model received a 64 × 64 grayscale version of each photo.</p>
+    </div>
+    <figure><a href="../../media/casting-defect-inspection/dataset-examples.png"><img src="../../media/casting-defect-inspection/dataset-examples.png" loading="lazy" alt="Eight labeled castings: four defective parts above four acceptable parts"></a><figcaption>Defective parts in the top row, acceptable parts below.</figcaption></figure>
+  </section>
+  <section class="wheel-section wheel-challenge">
+    <div><h2>Choosing the inspection model</h2>
+      <p>Logistic regression gave us a baseline on pixel intensities. We tried a CNN because its filters could pick up local patterns along the rim and surface. It reduced false alarms from 13 to one, though it missed three more defects.</p>
+      <p>With only 910 training images, we also tested 30% dropout to limit overfitting. It caught two more defects than the original CNN but raised three more false alarms. We selected the original CNN for its higher defect-class F1 at the same 0.50 threshold.</p>
+    </div>
+    <div class="casting-table-scroll"><table class="casting-scores">
+      <caption>Validation · 195 images · defect-class metrics</caption>
+      <thead><tr><th scope="col">Model</th><th scope="col">Precision</th><th scope="col">Recall</th><th scope="col">F1</th><th scope="col">Accuracy</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">Logistic regression</th><td>89.52%</td><td>94.87%</td><td>0.9212</td><td>90.26%</td></tr>
+        <tr><th scope="row">CNN A · no dropout</th><td>99.08%</td><td>92.31%</td><td><strong>0.9558</strong></td><td>94.87%</td></tr>
+        <tr><th scope="row">CNN B · 30% dropout</th><td>96.49%</td><td>94.02%</td><td>0.9524</td><td>94.36%</td></tr>
+      </tbody>
+    </table></div>
+    <div class="casting-validation">
+      <h3>Model comparison · validation set</h3>
+      <p>Each model classified the same 195 validation images. We used these results to select CNN A for final testing.</p>
+      <div class="casting-validation-pair">
+        <table class="casting-heatmap">
+          <caption>Logistic regression</caption>
+          <thead><tr><th scope="col">Actual class</th><th scope="col">Passed</th><th scope="col">Flagged</th></tr></thead>
+          <tbody><tr><th scope="row">Acceptable</th><td style="background:rgb(112,136,171);color:white">65</td><td style="background:rgb(215,225,236);color:#142d48">13</td></tr>
+          <tr><th scope="row">Defective</th><td style="background:rgb(229,237,245);color:#142d48">6</td><td style="background:rgb(20,58,114);color:white">111</td></tr></tbody>
+        </table>
+        <table class="casting-heatmap">
+          <caption>CNN A · no dropout</caption>
+          <thead><tr><th scope="col">Actual class</th><th scope="col">Passed</th><th scope="col">Flagged</th></tr></thead>
+          <tbody><tr><th scope="row">Acceptable</th><td style="background:rgb(88,116,157);color:white">77</td><td style="background:rgb(239,245,251);color:#142d48">1</td></tr>
+          <tr><th scope="row">Defective</th><td style="background:rgb(223,232,241);color:#142d48">9</td><td style="background:rgb(26,63,118);color:white">108</td></tr></tbody>
+        </table>
+        <table class="casting-heatmap">
+          <caption>CNN B · 30% dropout</caption>
+          <thead><tr><th scope="col">Actual class</th><th scope="col">Passed</th><th scope="col">Flagged</th></tr></thead>
+          <tbody><tr><th scope="row">Acceptable</th><td style="background:rgb(94,121,160);color:white">74</td><td style="background:rgb(233,240,247);color:#142d48">4</td></tr>
+          <tr><th scope="row">Defective</th><td style="background:rgb(227,235,243);color:#142d48">7</td><td style="background:rgb(22,60,116);color:white">110</td></tr></tbody>
+        </table>
+      </div>
+    </div>
+    <figure class="casting-curve"><a href="../../media/casting-defect-inspection/training-curves.png"><img loading="lazy" src="../../media/casting-defect-inspection/training-curves.png" alt="Training and validation loss over 20 epochs for CNNs with and without dropout"></a><figcaption>Validation loss generally fell alongside training loss for both CNNs over the 20-epoch run.</figcaption></figure>
+  </section>
+  <section class="wheel-section">
+    <div class="wheel-challenge">
+      <div><h2>CNN A · held-out test</h2>
+        <p>We evaluated the selected CNN A on 195 separate test images. Eight defective castings passed inspection and one good part was rejected. The missed pinhole shown here scored 0.48, just below the cutoff. At the 64 × 64 input size, some pinholes occupied only one or two pixels.</p>
+      </div>
+      <div class="casting-table-scroll"><table class="casting-scores">
+        <caption>Held-out test · 195 images</caption>
+        <thead><tr><th scope="col">Precision</th><th scope="col">Recall</th><th scope="col">F1</th><th scope="col">Accuracy</th></tr></thead>
+        <tbody><tr><td>99.09%</td><td>93.16%</td><td>0.9604</td><td>95.38%</td></tr></tbody>
+      </table></div>
+    </div>
+    <figure class="casting-matrix"><a href="../../media/casting-defect-inspection/test-confusion-matrix.png"><img loading="lazy" src="../../media/casting-defect-inspection/test-confusion-matrix.png" alt="Actual versus predicted class: 77 acceptable parts passed, one acceptable part flagged, eight defective parts passed and 109 defective parts flagged"></a><figcaption>Of the 85 parts classified as acceptable, eight had defects.</figcaption></figure>
+    <div class="casting-pair casting-errors">
+      <figure><a href="../../media/casting-defect-inspection/test-error-4.webp"><img loading="lazy" src="../../media/casting-defect-inspection/test-error-4.webp" alt="Defective casting passed at a defect score of 0.02"></a><figcaption><strong>Missed defect</strong>Defect score 0.02 · passed</figcaption></figure>
+      <figure><a href="../../media/casting-defect-inspection/test-error-2.webp"><img loading="lazy" src="../../media/casting-defect-inspection/test-error-2.webp" alt="Defective casting passed at a defect score of 0.44"></a><figcaption><strong>Missed defect</strong>Defect score 0.44 · passed</figcaption></figure>
+      <figure><a href="../../media/casting-defect-inspection/test-error-5.webp"><img loading="lazy" src="../../media/casting-defect-inspection/test-error-5.webp" alt="Defective casting with a small pinhole that passed inspection"></a><figcaption><strong>Missed pinhole</strong>Defect score 0.48 · passed</figcaption></figure>
+      <figure><a href="../../media/casting-defect-inspection/test-error-6.webp"><img loading="lazy" src="../../media/casting-defect-inspection/test-error-6.webp" alt="Acceptable casting incorrectly flagged as defective"></a><figcaption><strong>False alarm</strong>Defect score 0.60 · flagged</figcaption></figure>
+    </div>
+  </section>
+  <a class="text-link" href="../../index.html#projects" data-index-link>Back to projects</a>
+</article>
+
+    </main>
+    <footer class="footer"><small>© 2026 Sejun Moon</small></footer>
+</body>
+</html>
